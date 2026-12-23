@@ -52,6 +52,10 @@ export interface GalleryImage {
 export interface ProjectDetail {
   slug: string;
   title: string;
+  /** Page title for search results; the site name is added after it */
+  seoTitle: string;
+  /** Meta description, about 150 characters */
+  seoDescription: string;
   tags: string[];
   description: string;
   /** Optional link to the public source repository */

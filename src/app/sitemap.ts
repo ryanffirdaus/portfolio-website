@@ -2,23 +2,17 @@ import type { MetadataRoute } from "next";
 import { projectSummaries } from "@/data/projects";
 import { SITE_URL } from "@/data/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const projectRoutes: MetadataRoute.Sitemap = projectSummaries.map(
-    (project) => ({
-      url: `${SITE_URL}/projects/${project.slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    }),
-  );
+// Change this date only when page content really changes. Google ignores
+// lastmod when every deploy marks every page as new.
+const LAST_CONTENT_UPDATE = "2026-12-23";
 
+export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...projectRoutes,
+    { url: SITE_URL, lastModified: LAST_CONTENT_UPDATE },
+    ...projectSummaries.map((project) => ({
+      url: `${SITE_URL}/projects/${project.slug}`,
+      lastModified: LAST_CONTENT_UPDATE,
+      images: [`${SITE_URL}${project.image.src}`],
+    })),
   ];
 }

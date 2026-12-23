@@ -4,6 +4,8 @@ export const personal = {
   name: "Ryan Faatih Firdaus",
   title: "Back-End & IoT Software Engineer",
   location: "Jakarta, Indonesia",
+  metaDescription:
+    "Ryan Faatih Firdaus is a back-end and IoT software engineer in Jakarta. APIs, web apps, device firmware, and real-time monitoring for businesses.",
   bio: "I build back-end systems and real-time IoT platforms: APIs, data pipelines, device firmware, and the dashboards on top of them.",
 
   about: {
