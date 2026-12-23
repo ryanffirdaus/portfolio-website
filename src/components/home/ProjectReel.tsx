@@ -172,9 +172,9 @@ export default function ProjectReel() {
                 {String(i + 1).padStart(2, "0")}
                 <span className="text-muted"> / {String(items.length).padStart(2, "0")}</span>
               </p>
-              <h3 className="mt-3 text-[13vw] leading-[0.92] font-semibold tracking-[-0.045em] text-white md:text-[5.4vw] xl:text-[76px]">
+              <h2 className="mt-3 text-[13vw] leading-[0.92] font-semibold tracking-[-0.045em] text-white md:text-[5.4vw] xl:text-[76px]">
                 {summary.title}
-              </h3>
+              </h2>
               <p className="mt-4 min-h-[2.1em] text-[6vw] leading-[1.05] font-semibold tracking-[-0.03em] text-silver md:text-[2vw] xl:text-[28px]">
                 <span className="sr-only">{tagline}</span>
                 <span aria-hidden="true">
@@ -206,7 +206,7 @@ export default function ProjectReel() {
                 </dl>
               )}
               <Link href={`/projects/${slug}`} className={`${button.primary} pointer-events-auto mt-7`}>
-                Read the case study <Icon name="arrow-right" size={14} />
+                Read the case study<span className="sr-only">: {summary.title}</span> <Icon name="arrow-right" size={14} />
               </Link>
             </article>
           ))}

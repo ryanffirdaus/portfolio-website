@@ -21,7 +21,7 @@ export const hero = {
     [{ src: "/images/hero/factory.webp", alt: "" }, "Businesses"],
   ] as (string | Insert)[][],
   intro:
-    "I am a back-end and IoT software engineer in Jakarta. I build systems that businesses use each day, from device firmware to the dashboard.",
+    "I am Ryan Faatih Firdaus, a back-end and IoT software engineer in Jakarta. I build systems that businesses use each day, from device firmware to the dashboard.",
 };
 
 // The pinned project reel: one phase per project, with its screens

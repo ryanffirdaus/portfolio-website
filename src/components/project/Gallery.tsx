@@ -199,7 +199,7 @@ export default function Gallery({ images, mobile = false }: Props) {
                 >
                   <Image
                     src={src}
-                    alt=""
+                    alt={alt}
                     width={200}
                     height={120}
                     className="pointer-events-none h-full w-full object-cover object-top"
@@ -277,7 +277,7 @@ export default function Gallery({ images, mobile = false }: Props) {
                 >
                   <Image
                     src={src}
-                    alt=""
+                    alt={alt}
                     width={200}
                     height={120}
                     className="pointer-events-none h-full w-full object-cover object-top"
