@@ -46,6 +46,9 @@ const projectDetails: Record<string, ProjectDetail> = {
   b4due: {
     slug: "b4due",
     title: "B4Due",
+    seoTitle: "B4Due: Offline Bill Reminder App for Android",
+    seoDescription:
+      "Free, open-source Android app that reminds you before bills are due. Works offline, 31 currencies, no account and no ads. Built with Flutter.",
     tags: ["Flutter", "Dart", "Drift", "SQLite", "Riverpod"],
     description:
       "B4Due is an Android app that tells you before a bill is due. It shows electricity, insurance, vehicle tax, loans, streaming, and subscriptions. You choose your main currency from 31 currencies. You can enter each bill in its own currency, and the app shows the amount in your main currency. The app reminds you 7 days, 3 days, and 1 day before the due date, and on the due date. You can mark a bill as paid from the reminder. Each bill is a coloured card in a wallet, and the most urgent card is at the front. For a loan, the app counts the payments and stops after the last payment. If you set a monthly budget, the home page shows a warning when your bills are more than the budget. A widget on the home screen shows how much you must pay this month and the next bill. The app has no account and no server, so it is free for all users. It is in English and Indonesian, and it has a light theme and a dark theme.",
@@ -190,6 +193,9 @@ const projectDetails: Record<string, ProjectDetail> = {
   smartcool: {
     slug: "smartcool",
     title: "Smartcool Monitoring",
+    seoTitle: "Smartcool: Real-Time IoT Monitoring Platform",
+    seoDescription:
+      "Case study: an IoT monitoring platform rebuilt from legacy PHP to Laravel, React, Node.js, and MQTT, with about 98% less CPU load.",
     tags: ["Laravel", "Node.js", "React", "MQTT", "Docker", "Redis"],
     description:
       "A full-stack IoT monitoring platform migrated from a legacy PHP dashboard to a modern React and Laravel architecture. The system supports 2000+ connected devices across 5+ sensor metrics in real time, serves 500+ active users, and is powered by 7 Node.js microservices handling data pipelines, background jobs, and third-party integrations.",
@@ -297,6 +303,9 @@ const projectDetails: Record<string, ProjectDetail> = {
   servio: {
     slug: "servio",
     title: "Servio",
+    seoTitle: "Servio: Restaurant POS and Kitchen Display System",
+    seoDescription:
+      "Case study: a restaurant management system with POS, kitchen display, and Midtrans online payments, built with React, Express, and Supabase.",
     tags: ["React", "Express", "Supabase", "Midtrans", "Docker"],
     description:
       "Servio is a full-stack restaurant management system that runs front-of-house and back-of-house operations from a single platform. It coordinates the entire service lifecycle — seating a table, opening an order session, sending tickets to the kitchen, serving, and settling the bill — across dedicated interfaces for admins, waiters, kitchen staff, and cashiers. A React and Vite front end talks to a TypeScript Express API backed by Supabase (PostgreSQL with Row Level Security), with online payments handled through the Midtrans payment gateway and confirmed via webhook.",

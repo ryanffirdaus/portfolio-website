@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProjectDetail } from "@/data/projects";
 import { projectSummaries } from "@/data/projects";
+import { projectJsonLd, toJsonLd } from "@/lib/jsonld";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import Icon from "@/components/ui/Icon";
@@ -25,23 +26,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProjectDetail(slug);
   if (!project) return {};
   return {
-    title: project.title,
-    description: project.description,
+    title: project.seoTitle,
+    description: project.seoDescription,
     keywords: project.tags,
     alternates: {
       canonical: `/projects/${project.slug}`,
     },
     openGraph: {
       type: "article",
-      title: project.title,
-      description: project.description,
+      title: project.seoTitle,
+      description: project.seoDescription,
       url: `/projects/${project.slug}`,
       images: [{ url: project.heroImage.src, alt: project.heroImage.alt }],
     },
     twitter: {
       card: "summary_large_image",
-      title: project.title,
-      description: project.description,
+      title: project.seoTitle,
+      description: project.seoDescription,
       images: [project.heroImage.src],
     },
   };
@@ -58,6 +59,10 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main data-theme="dark" className={`${container} pt-32 pb-40`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: toJsonLd(projectJsonLd(project)) }}
+      />
       <Link href="/#work" className={`${button.ghost} text-fog hover:text-white`}>
         <Icon name="arrow-left" /> All work
       </Link>
