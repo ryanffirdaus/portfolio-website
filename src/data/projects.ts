@@ -263,7 +263,7 @@ const projectDetails: Record<string, ProjectDetail> = {
       ],
     },
     keyResults: [
-      { target: 600, suffix: "+", label: "Connected Devices" },
+      { target: 2000, suffix: "+", label: "Connected Devices" },
       { target: 500, suffix: "+", label: "Active Users" },
       { target: 98, suffix: "%", label: "CPU Load Reduction" },
       { target: 75, suffix: "%", label: "Memory Usage Reduction" },
