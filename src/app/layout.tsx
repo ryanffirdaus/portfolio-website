@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { personal } from "@/data/personal";
+import { projectSummaries } from "@/data/projects";
 import { SITE_URL, SITE_KEYWORDS } from "@/data/site";
 
 // A characterful grotesque for UI and headlines, a soft display serif for
@@ -86,7 +87,7 @@ export default function RootLayout({
         <SmoothScroll />
         <Navbar />
         <div className="flex-1">{children}</div>
-        <Footer />
+        <Footer projects={projectSummaries.map(({ slug, title }) => ({ slug, title }))} />
       </body>
     </html>
   );

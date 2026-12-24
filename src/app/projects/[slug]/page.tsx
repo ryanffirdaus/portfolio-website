@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProjectDetail } from "@/data/projects";
 import { projectSummaries } from "@/data/projects";
+import { personal } from "@/data/personal";
 import { projectJsonLd, toJsonLd } from "@/lib/jsonld";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
@@ -77,7 +78,17 @@ export default async function ProjectPage({ params }: Props) {
         <h1 className="mt-6 text-[16vw] leading-[0.92] font-semibold tracking-[-0.045em] text-white md:text-[112px]">
           {project.title}
         </h1>
+        <p className="mt-6 text-[6vw] leading-[1.05] font-semibold tracking-[-0.03em] text-silver md:text-[36px]">
+          {project.subtitle}
+        </p>
         <p className="mt-8 max-w-3xl text-body text-fog md:text-subheading">{project.description}</p>
+        <p className="mt-6 text-body-sm text-silver">
+          Case study by{" "}
+          <Link href="/" className="text-white underline decoration-steel underline-offset-4 hover:text-neon">
+            {personal.name}
+          </Link>
+          , {personal.title} in {personal.location}.
+        </p>
         {(project.downloadUrl || project.sourceUrl) && (
           <div className="mt-8 flex flex-wrap gap-3">
             {project.downloadUrl && (
@@ -113,7 +124,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <Reveal as="section" className="grid gap-6 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className={eyebrow}>The problem</p>
+            <h2 className={eyebrow}>The problem</h2>
           </div>
           <div className="space-y-6 md:col-span-8">
             {project.challenge.map((p, i) => (

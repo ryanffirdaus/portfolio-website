@@ -46,6 +46,7 @@ const projectDetails: Record<string, ProjectDetail> = {
   b4due: {
     slug: "b4due",
     title: "B4Due",
+    subtitle: "Offline bill reminder app for Android",
     seoTitle: "B4Due: Offline Bill Reminder App for Android",
     seoDescription:
       "Free, open-source Android app that reminds you before bills are due. Works offline, 31 currencies, no account and no ads. Built with Flutter.",
@@ -193,6 +194,7 @@ const projectDetails: Record<string, ProjectDetail> = {
   smartcool: {
     slug: "smartcool",
     title: "Smartcool Monitoring",
+    subtitle: "Real-time IoT monitoring platform",
     seoTitle: "Smartcool: Real-Time IoT Monitoring Platform",
     seoDescription:
       "Case study: an IoT monitoring platform rebuilt from legacy PHP to Laravel, React, Node.js, and MQTT, with about 98% less CPU load.",
@@ -261,7 +263,7 @@ const projectDetails: Record<string, ProjectDetail> = {
       ],
     },
     keyResults: [
-      { target: 600, suffix: "+", label: "Connected Devices" },
+      { target: 2000, suffix: "+", label: "Connected Devices" },
       { target: 500, suffix: "+", label: "Active Users" },
       { target: 98, suffix: "%", label: "CPU Load Reduction" },
       { target: 75, suffix: "%", label: "Memory Usage Reduction" },
@@ -303,6 +305,7 @@ const projectDetails: Record<string, ProjectDetail> = {
   servio: {
     slug: "servio",
     title: "Servio",
+    subtitle: "Restaurant POS and kitchen display system",
     seoTitle: "Servio: Restaurant POS and Kitchen Display System",
     seoDescription:
       "Case study: a restaurant management system with POS, kitchen display, and Midtrans online payments, built with React, Express, and Supabase.",

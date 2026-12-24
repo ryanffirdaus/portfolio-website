@@ -17,7 +17,12 @@ const siteLinks = [
 const linkClass =
   "font-mono text-body-sm uppercase tracking-[0.04em] underline decoration-steel decoration-1 underline-offset-6 transition-colors hover:text-neon hover:decoration-neon";
 
-export default function Footer() {
+interface Props {
+  /** Passed in, so the project texts stay out of the client bundle */
+  projects: { slug: string; title: string }[];
+}
+
+export default function Footer({ projects }: Props) {
   return (
     <footer data-theme="dark" className="relative bg-ink text-white">
       {/* A chamfered tab on the top edge carries the way back up. */}
@@ -38,12 +43,21 @@ export default function Footer() {
           {personal.contact.email}
         </a>
 
-        <div className="mt-16 grid gap-10 border-t border-steel pt-8 sm:grid-cols-3">
+        <div className="mt-16 grid gap-10 border-t border-steel pt-8 sm:grid-cols-2 lg:grid-cols-4">
           <ul className="space-y-2">
             {siteLinks.map(({ href, label }) => (
               <li key={label}>
                 <Link href={href} className={linkClass}>
                   {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="space-y-2">
+            {projects.map(({ slug, title }) => (
+              <li key={slug}>
+                <Link href={`/projects/${slug}`} className={linkClass}>
+                  {title}
                 </Link>
               </li>
             ))}
@@ -64,7 +78,7 @@ export default function Footer() {
               </a>
             </li>
           </ul>
-          <p className="text-body font-[200] text-silver sm:text-right">
+          <p className="text-body font-[200] text-silver lg:text-right">
             {personal.title}
             <br />
             {personal.location}

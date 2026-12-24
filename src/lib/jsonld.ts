@@ -1,9 +1,12 @@
-import { personal } from "@/data/personal";
-import { SITE_URL } from "@/data/site";
+import { education, experience, personal } from "@/data/personal";
+import { LAST_CONTENT_UPDATE, SITE_URL } from "@/data/site";
+import { skills } from "@/data/skills";
 import type { ProjectDetail } from "@/types";
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const currentJob = experience.find((job) => job.period.includes("Present"));
 
 /** Escapes "<" so that page text can never close the script tag. */
 export function toJsonLd(data: object) {
@@ -19,6 +22,7 @@ export const homeJsonLd = {
       "@id": `${SITE_URL}/#profile`,
       url: SITE_URL,
       name: `${personal.name} | ${personal.title}`,
+      dateModified: LAST_CONTENT_UPDATE,
       isPartOf: { "@id": WEBSITE_ID },
       mainEntity: { "@id": PERSON_ID },
     },
@@ -35,6 +39,14 @@ export const homeJsonLd = {
         addressLocality: "Jakarta",
         addressCountry: "ID",
       },
+      ...(currentJob && {
+        worksFor: { "@type": "Organization", name: currentJob.company },
+      }),
+      alumniOf: education.map(({ institution }) => ({
+        "@type": "CollegeOrUniversity",
+        name: institution,
+      })),
+      knowsAbout: skills.map(({ name }) => name),
       sameAs: [
         personal.social.github,
         personal.social.linkedin,

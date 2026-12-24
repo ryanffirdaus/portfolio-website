@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import Image from "next/image";
 import type { Insert } from "@/data/home";
 import Section from "@/components/motion/Section";
@@ -68,35 +68,39 @@ export default function HeroSection() {
           className="mt-[4vh] text-[10.2vw] leading-[0.92] font-semibold tracking-[-0.05em] text-ink [font-variation-settings:'opsz'_96] md:text-[9.8vw] xl:text-[140px]"
         >
           {hero.lines.map((line, i) => (
-            <span key={i} data-hero-line className="block overflow-hidden pb-[0.06em]">
-              <span
-                data-reveal-line
-                className="flex items-center gap-[0.12em] whitespace-nowrap"
-              >
-                {line.map((part, j) =>
-                  typeof part === "string" ? (
-                    <span key={j} aria-hidden="true">
-                      {part.split(/(_[^_]+_)/).map((bit, k) =>
-                        bit.startsWith("_") ? (
-                          <em
-                            key={k}
-                            className="serif-soft font-serif font-light tracking-[-0.03em] text-neon-deep italic"
-                          >
-                            {bit.slice(1, -1)}
-                          </em>
-                        ) : (
-                          bit
-                        ),
-                      )}
-                    </span>
-                  ) : (
-                    <span key={j} data-reveal-chip className="inline-flex">
-                      <PhotoTile insert={part} />
-                    </span>
-                  ),
-                )}
+            <Fragment key={i}>
+              {/* The space keeps the lines apart for readers that ignore CSS. */}
+              {" "}
+              <span data-hero-line className="block overflow-hidden pb-[0.06em]">
+                <span
+                  data-reveal-line
+                  className="flex items-center gap-[0.12em] whitespace-nowrap"
+                >
+                  {line.map((part, j) =>
+                    typeof part === "string" ? (
+                      <span key={j} aria-hidden="true">
+                        {part.split(/(_[^_]+_)/).map((bit, k) =>
+                          bit.startsWith("_") ? (
+                            <em
+                              key={k}
+                              className="serif-soft font-serif font-light tracking-[-0.03em] text-neon-deep italic"
+                            >
+                              {bit.slice(1, -1)}
+                            </em>
+                          ) : (
+                            bit
+                          ),
+                        )}
+                      </span>
+                    ) : (
+                      <span key={j} data-reveal-chip className="inline-flex">
+                        <PhotoTile insert={part} />
+                      </span>
+                    ),
+                  )}
+                </span>
               </span>
-            </span>
+            </Fragment>
           ))}
         </h1>
 
