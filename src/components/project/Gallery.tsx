@@ -175,13 +175,13 @@ export default function Gallery({ images, mobile = false }: Props) {
             <span className="ml-3">{images[active].alt}</span>
           </p>
 
-          <div className="flex max-w-full items-center gap-2">
+          <div className="flex max-w-full min-w-0 items-center gap-2">
             <button aria-label="Previous image" onClick={prev} className={button.tool}>
               <Icon name="arrow-left" />
             </button>
             <div
               ref={thumbRef}
-              className="hide-scrollbar flex gap-2 overflow-x-auto select-none"
+              className="hide-scrollbar flex min-w-0 gap-2 overflow-x-auto select-none"
               style={{ maxWidth: THUMB_MAX_W }}
               onClickCapture={onThumbClickCapture}
             >
